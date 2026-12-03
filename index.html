@@ -1570,5 +1570,17 @@ addEventListener('load',full);
 html .hero,html[dir=rtl] .hero{width:100%!important;min-height:46vw!important;background-size:cover!important;background-position:50% 68%!important;background-repeat:no-repeat!important;}
 html .hero .hero-bg,html.js .hero .hero-bg,html[dir=rtl] .hero .hero-bg,html.js[dir=rtl] .hero .hero-bg{inset:0!important;background-size:cover!important;background-position:50% 68%!important;background-repeat:no-repeat!important;scale:1!important;translate:0 0!important;animation:none!important;}
 @media(max-aspect-ratio: 6/5){html .hero,html[dir=rtl] .hero{min-height:620px!important;background-size:cover!important;background-position:center!important;}html .hero .hero-bg,html.js .hero .hero-bg,html[dir=rtl] .hero .hero-bg,html.js[dir=rtl] .hero .hero-bg{background-size:100% auto!important;background-position:center!important;background-color:transparent!important;}}
-</style></body>
+</style><style id="mobile-single-hero-background">
+@media (max-aspect-ratio: 6/5) {
+ html .hero, html[dir=rtl] .hero {
+   height:auto!important;min-height:0!important;
+   aspect-ratio:1349/1166;
+   background:url("images/homepage-desert-race.webp") center center / 100% 100% no-repeat!important;
+ }
+ html .hero .hero-bg, html.js .hero .hero-bg, html[dir=rtl] .hero .hero-bg, html.js[dir=rtl] .hero .hero-bg {
+   display:none!important;background:none!important;animation:none!important;
+ }
+}
+</style>
+</body>
 </html>
