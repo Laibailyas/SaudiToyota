@@ -496,7 +496,9 @@ h.querySelectorAll('.w').forEach(function(w){
 });
 function u(){
  var r=sec.getBoundingClientRect(),tot=r.height-innerHeight;
- var p=Math.min(1,Math.max(0,-r.top/tot*1.1));
+ var compact=matchMedia('(max-width: 820px), (max-aspect-ratio: 6/5)').matches;
+ var progress=compact ? (innerHeight*.88-h.getBoundingClientRect().top)/(innerHeight*.58) : -r.top/Math.max(1,tot)*1.1;
+ var p=Math.min(1,Math.max(0,progress));
  var n=Math.round(p*L.length);
  L.forEach(function(e,i){e.classList.toggle('on',i<n)});
 }
@@ -1580,6 +1582,32 @@ html .hero .hero-bg,html.js .hero .hero-bg,html[dir=rtl] .hero .hero-bg,html.js[
  html .hero .hero-bg, html.js .hero .hero-bg, html[dir=rtl] .hero .hero-bg, html.js[dir=rtl] .hero .hero-bg {
    display:none!important;background:none!important;animation:none!important;
  }
+}
+</style>
+<style id="mobile-reveal-spacing-fix">
+@media (max-width: 820px), (max-aspect-ratio: 6/5) {
+ #reveal.reveal {height:auto!important;min-height:0!important;padding:0!important;}
+ #reveal .stick {position:relative!important;top:auto!important;height:auto!important;min-height:0!important;padding:48px 4%!important;}
+ #reveal h2 {margin:0!important;}
+
+}
+</style>
+<style id="mobile-fullscreen-balanced-reveal">
+@media (max-aspect-ratio: 6/5) {
+ html .hero,html[dir=rtl] .hero {
+ height:100vh!important;height:100svh!important;min-height:0!important;aspect-ratio:auto!important;
+ background:linear-gradient(180deg,#10336d 0%,#17376c 25%,#47362d 75%,#241b18 100%)!important;
+ }
+ html .hero .hero-bg,html.js .hero .hero-bg,html[dir=rtl] .hero .hero-bg,html.js[dir=rtl] .hero .hero-bg {
+ display:block!important;inset:auto!important;left:0!important;top:50%!important;width:100%!important;height:auto!important;aspect-ratio:1349/1166;transform:translateY(-50%)!important;
+ background:url("images/homepage-desert-race.webp") center center / 100% 100% no-repeat!important;
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 90%,transparent 100%);
+ scale:1!important;translate:0 0!important;animation:none!important;
+ }
+}
+@media (max-width:820px), (max-aspect-ratio:6/5) {
+ #reveal.reveal{height:auto!important;min-height:0!important;padding:0!important;}
+ #reveal .stick{position:relative!important;top:auto!important;height:auto!important;min-height:65vh!important;min-height:65svh!important;padding:clamp(56px,12svh,110px) 4%!important;box-sizing:border-box;}
 }
 </style>
 </body>
