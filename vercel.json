@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{*.html,*.css,*.js,images/**,tournaments/**,Gallery/**,server.py,registrations.py,registration-forms.json,registration-races.json}"
+      "includeFiles": "{*.html,tournaments/*.html,Gallery/*.html,server.py,registrations.py,registration-forms.json,registration-races.json}",
+      "excludeFiles": "{images/**,assets/**,SaudiToyota-main/**,*.zip,index-old.html}"
     }
   },
   "rewrites": [
