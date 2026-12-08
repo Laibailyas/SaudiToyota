@@ -764,6 +764,7 @@ nav > img.logo{background:transparent!important;border:0!important;box-shadow:no
 .partners .pc[data-img="mos"] img.gi,.partners .pc[data-img="samf-p"] img.gi{width:72%}
 .partners .pc[data-img="bakhashab"] img.gi{width:58%}
 </style>
+<style id="eh-still">/* E-Games hero: image kept still, no looping effects */.eh .eh-led,.eh .eh-beam{animation:none!important}.eh .eh-scr{display:none!important}</style>
 </head>
 <body class="loading">
 <div class="preloader" id="preloader" aria-hidden="true">
@@ -805,9 +806,9 @@ nav > img.logo{background:transparent!important;border:0!important;box-shadow:no
 @keyframes ehLed{0%,100%{opacity:.45}50%{opacity:1}}
 .eh-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* live screen overlay */
-.eh-scr{position:absolute;left:55.4%;top:27%;width:43.5%;height:46%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%) 0 0/300% 100%;animation:ehScr 6s linear infinite;clip-path:polygon(0 18%,100% 0,100% 100%,0 92%)}
+.eh-scr{position:absolute;left:55.4%;top:27%;width:43.5%;height:46%;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%) 0 0/300% 100%;animation:ehScr 6s linear infinite;clip-path:polygon(1.2% 26.3%,24% 21.9%,51.4% 15.7%,79% 8.1%,98.2% 1.1%,98.7% 95.6%,79% 91.4%,1.6% 90%)}
 @keyframes ehScr{0%{background-position:120% 0}100%{background-position:-120% 0}}
-.eh-game{position:absolute;left:55.383%;top:26.780%;width:43.301%;height:44.421%;clip-path:polygon(1.10% 28.71%,24.03% 17.94%,51.66% 9.57%,79.28% 4.31%,98.34% 2.39%,98.76% 98.09%,79.28% 95.22%,54.70% 92.34%,53.31% 74.16%,1.66% 74.16%);pointer-events:none}
+.eh-game{position:absolute;left:55.383%;top:26.780%;width:43.301%;height:44.421%;clip-path:polygon(1.24% 27.75%,10.22% 26.08%,24.03% 23.21%,37.85% 20.10%,51.66% 16.75%,65.47% 13.16%,79.28% 8.85%,93.09% 4.07%,98.62% 1.67%,98.90% 98.60%,79.28% 95.22%,54.70% 92.34%,1.66% 90%);pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 79%),linear-gradient(to right,transparent 0,transparent 50%,#000 58%);-webkit-mask-composite:source-over;mask-image:linear-gradient(to bottom,#000 0,#000 66%,transparent 79%),linear-gradient(to right,transparent 0,transparent 50%,#000 58%);mask-composite:add}
 .eh-game img{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform}
 .eh-hud{position:absolute;font-family:Inter,Arial,sans-serif;color:#fff;direction:ltr;text-align:left;pointer-events:none}
 .eh-lap{left:91.5%;top:28.6%;width:5.25%;height:8.1%;transform:rotate(-4deg);transform-origin:0 50%;border-radius:4px;background:rgba(58,66,76,.94);display:flex;flex-direction:column;justify-content:center;padding-left:.45%}
@@ -921,7 +922,7 @@ html[dir=rtl] .eh h1>span{clip-path:inset(0 0 0 100%)}html[dir=rtl] .eh.in h1>sp
 <script id="eh-js">
 (function(){
 var S=document.getElementById('eh');if(!S)return;
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RM=true; /* hero image kept still (no motion) */
 var $=function(q){return S.querySelector(q)};
 var media=$('.eh-media'),in2=$('.eh-in2'),cv=$('.eh-fx'),ctx=cv.getContext('2d');
 var gImg=S.querySelector('.eh-game img');
